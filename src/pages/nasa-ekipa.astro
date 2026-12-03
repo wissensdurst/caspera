@@ -1,18 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-import { fetchSanity, imageUrl, portableTextToHtml } from "../lib/sanity";
+import { fetchRequiredSanity, imageUrl, portableTextToHtml } from "../lib/sanity";
 import type { PersonRecord } from "../lib/content-types";
 
-const teamMembers =
-  (await fetchSanity<PersonRecord[]>(
+const teamMembers = await fetchRequiredSanity<PersonRecord>(
   `*[_type == "teamMember"] | order(displayOrder asc) {
     name,
     title,
     photo { asset->{url} },
     shortBio,
     displayOrder
-  }`)) ?? [];
+  }`,
+  "team members"
+);
 
 const memberCards = teamMembers.map((member: PersonRecord) => {
   const photo = imageUrl(member.photo) || "/assets/images/placeholder.png";

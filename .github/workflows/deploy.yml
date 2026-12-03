@@ -8,6 +8,8 @@ on:
   repository_dispatch:
     types:
       - sanity_publish
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -37,11 +39,15 @@ jobs:
       - name: Build site
         env:
           PUBLIC_SITE_URL: ${{ secrets.PUBLIC_SITE_URL }}
-          SANITY_PROJECT_ID: ${{ secrets.SANITY_PROJECT_ID }}
-          SANITY_DATASET: ${{ secrets.SANITY_DATASET }}
-          SANITY_STUDIO_PROJECT_ID: ${{ secrets.SANITY_STUDIO_PROJECT_ID }}
-          SANITY_STUDIO_DATASET: ${{ secrets.SANITY_STUDIO_DATASET }}
+          SANITY_PROJECT_ID: nuwdwps7
+          SANITY_DATASET: production
         run: npm run build
+
+      - name: Verify published Sanity content
+        env:
+          SANITY_PROJECT_ID: nuwdwps7
+          SANITY_DATASET: production
+        run: npm run verify:sanity
 
       - name: Upload dist to FTP host
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0

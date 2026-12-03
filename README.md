@@ -56,9 +56,10 @@ If the terminal window closes immediately after an error, open a fresh PowerShel
 
 This project now includes a GitHub Actions workflow at `.github/workflows/deploy.yml` that can:
 
-- build the Astro site on every push to `main`
+- build the Astro site on every push to `master`
 - run manually from the GitHub Actions tab
 - rebuild and deploy automatically when Sanity publishes content through a webhook
+- rebuild hourly as a backup if the Sanity webhook does not run
 
 ### GitHub repository secrets
 
@@ -71,10 +72,9 @@ Add these repository secrets before enabling the workflow:
 - `FTP_PROTOCOL` `ftp`, `ftps`, or `ftps-legacy`
 - `FTP_SERVER_DIR` destination folder on the host, for example `/www/html/`
 - `PUBLIC_SITE_URL` public site URL, for example `https://caspera.hr`
-- `SANITY_PROJECT_ID` Sanity project ID used by the frontend
-- `SANITY_DATASET` Sanity dataset used by the frontend
-- `SANITY_STUDIO_PROJECT_ID` usually the same as `SANITY_PROJECT_ID`
-- `SANITY_STUDIO_DATASET` usually the same as `SANITY_DATASET`
+
+The production workflow reads the published `nuwdwps7/production` Sanity dataset. Local development can still use the variables in `.env.example`.
+Before FTP upload, `npm run verify:sanity` compares every published Sanity record with its rendered card and, where applicable, its detail page. The build or upload stops if Sanity cannot be reached or content is missing.
 
 ### Sanity webhook setup
 

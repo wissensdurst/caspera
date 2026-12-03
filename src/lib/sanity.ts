@@ -14,7 +14,7 @@ export const sanityClient = hasSanityConfig
       projectId,
       dataset,
       apiVersion: "2026-06-23",
-      useCdn: import.meta.env.PROD,
+      useCdn: false,
     })
   : null;
 
@@ -26,15 +26,41 @@ export async function fetchSanity<T>(
   fallbackValue?: T
 ): Promise<T | null> {
   if (!sanityClient) {
+    if (import.meta.env.PROD) {
+      throw new Error("Sanity is not configured; refusing to build CMS pages without content.");
+    }
     return fallbackValue ?? null;
   }
 
   try {
     return await sanityClient.fetch<T>(query, params);
   } catch (error) {
+    if (import.meta.env.PROD) {
+      throw new Error("Sanity fetch failed; refusing to publish incomplete CMS pages.", { cause: error });
+    }
     console.warn("Sanity fetch failed.", error);
     return fallbackValue ?? null;
   }
+}
+
+/** Fail the build when content that must appear on the published site is unavailable. */
+export async function fetchRequiredSanity<T>(query: string, label: string): Promise<T[]> {
+  if (!sanityClient) {
+    throw new Error(`Sanity is not configured; cannot load ${label}.`);
+  }
+
+  let records: T[];
+  try {
+    records = await sanityClient.fetch<T[]>(query);
+  } catch (error) {
+    throw new Error(`Could not load ${label} from Sanity.`, { cause: error });
+  }
+
+  if (!Array.isArray(records) || records.length === 0) {
+    throw new Error(`Sanity returned no ${label}; refusing to publish an empty page.`);
+  }
+
+  return records;
 }
 
 type ImageUrlOptions = {
