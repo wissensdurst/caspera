@@ -24,10 +24,26 @@
     border-bottom: 1px solid rgba($hero-highlight, 0.42);
   }
 
+  &__inner--without-donors {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.05fr) minmax(0, 0.9fr);
+  }
+
+  &__inner--without-partners {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  &__inner--without-logos {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.05fr);
+  }
+
   &__brand {
     display: grid;
+    justify-items: center;
+    justify-self: center;
     gap: 1.4rem;
+    width: 100%;
     max-width: 24rem;
+    text-align: center;
   }
 
   &__logo {
@@ -85,10 +101,12 @@
 
   &__column {
     display: grid;
+    justify-items: center;
     gap: 1.5rem;
     min-height: 100%;
-    padding-left: clamp(1.25rem, 2vw, 1.9rem);
+    padding-inline: clamp(1.25rem, 2vw, 1.9rem);
     border-left: 1px solid rgba($hero-highlight, 0.28);
+    text-align: center;
   }
 
   &__link,
@@ -138,17 +156,16 @@
 
   &__social-list {
     grid-template-columns: repeat(4, minmax(0, max-content));
-    gap: 0.9rem;
+    justify-content: center;
+    gap: clamp(0.4rem, 0.6vw, 0.9rem);
   }
 
   &__social-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 3.2rem;
-    min-width: 3.2rem;
-    height: 3.2rem;
-    min-height: 3.2rem;
+    width: clamp(2.5rem, 3vw, 3.2rem);
+    height: clamp(2.5rem, 3vw, 3.2rem);
     padding: 0;
     border: 1px solid rgba($white, 0.92);
     border-radius: $radius-pill;
@@ -167,8 +184,27 @@
     gap: 0.8rem;
   }
 
+  &__brand &__contact-list {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: repeat(2, auto);
+    justify-items: center;
+    column-gap: 0.8rem;
+    width: 100%;
+    max-width: 24rem;
+  }
+
+  &__brand &__contact-item:first-child {
+    grid-row: 1 / span 2;
+    align-content: start;
+  }
+
+  &__brand &__contact-link {
+    overflow-wrap: anywhere;
+  }
+
   &__contact-item {
     display: grid;
+    justify-items: center;
     gap: 0.3rem;
   }
 
@@ -190,24 +226,53 @@
   }
 
   &__notice {
-    display: grid;
-    gap: 2rem;
-    min-height: 100%;
-    padding-left: clamp(1.25rem, 2vw, 1.9rem);
-    border-left: 1px solid rgba($hero-highlight, 0.28);
+    gap: 0.9rem;
+    align-content: start;
   }
 
-  &__notice > div {
+  &__partners,
+  &__donors {
     display: grid;
-    gap: 1.25rem;
-  }
-
-  &__partners {
-    display: grid;
+    align-content: start;
+    justify-items: center;
     gap: 1.25rem;
     min-height: 100%;
-    padding-left: clamp(1.25rem, 2vw, 1.9rem);
+    min-width: 0;
+    padding-inline: clamp(1.25rem, 2vw, 1.9rem);
     border-left: 1px solid rgba($hero-highlight, 0.28);
+    text-align: center;
+  }
+
+  &__donors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+    width: 100%;
+    max-width: 18rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__donors-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 5.5rem;
+  }
+
+  &__donors-item:only-child,
+  &__donors-item:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+
+  &__donors-logo {
+    display: block;
+    width: 100%;
+    max-width: 9rem;
+    height: 5.5rem;
+    object-fit: contain;
   }
 
   &__notice-text {
@@ -217,8 +282,9 @@
   &__sponsor-list {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 2rem;
+    width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -227,43 +293,36 @@
   &__sponsor-item {
     display: flex;
     align-items: center;
+    justify-content: center;
     min-width: 0;
+    width: 100%;
   }
 
   &__sponsor-logo {
     display: block;
-    width: auto;
-    height: auto;
+    width: 10.5rem;
+    max-width: 100%;
+    height: 5.5rem;
     object-fit: contain;
     opacity: 0.9;
     transition: opacity 0.2s ease;
   }
 
-  &__sponsor-item:hover &__sponsor-logo,
-  &__sponsor-item:focus-within &__sponsor-logo {
-    opacity: 1;
-  }
-
-  &__sponsor-logo--dalmacija {
-    max-width: 10.5rem;
-  }
-
-  &__sponsor-logo--milenij {
-    max-width: 8.5rem;
-  }
-
   &__bottom {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     align-items: center;
-    justify-content: space-between;
+    justify-items: center;
     gap: 1.5rem;
     margin-top: clamp(1.4rem, 2.2vw, 1.9rem);
+    text-align: center;
   }
 
   &__legal-list {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 0;
   }
 
@@ -282,10 +341,14 @@
     align-items: center;
   }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1250px) {
     &__inner {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2rem;
+    }
+
+    &__bottom {
+      grid-template-columns: 1fr;
     }
 
     &__brand {
@@ -295,8 +358,9 @@
 
     &__column,
     &__notice,
+    &__donors,
     &__partners {
-      padding-left: 1.5rem;
+      padding-inline: 1.5rem;
     }
   }
 
@@ -312,22 +376,18 @@
 
     &__column,
     &__notice,
+    &__donors,
     &__partners {
-      padding-left: 0;
+      padding-inline: 0;
       border-left: 0;
     }
 
-    &__social-list,
     &__legal-list {
       grid-template-columns: 1fr;
     }
 
     &__sponsor-list {
       gap: 1.25rem;
-    }
-
-    &__social-list {
-      justify-items: start;
     }
 
     &__cta {
@@ -338,6 +398,7 @@
     &__legal-list {
       display: grid;
       gap: 0.6rem;
+      justify-items: center;
     }
 
     &__legal-list li + li::before {
@@ -345,8 +406,7 @@
     }
 
     &__bottom {
-      flex-direction: column;
-      align-items: flex-start;
+      grid-template-columns: 1fr;
     }
   }
 }

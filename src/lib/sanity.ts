@@ -81,6 +81,9 @@ export function imageUrl(source?: SanityImage, options: ImageUrlOptions = {}): s
   }
 
   const url = new URL(rawUrl);
+  if (url.pathname.toLowerCase().endsWith(".svg")) {
+    return rawUrl;
+  }
   url.searchParams.set("auto", "format");
   url.searchParams.set("fit", options.fit ?? "max");
 

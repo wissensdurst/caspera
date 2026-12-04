@@ -1,5 +1,16 @@
 export type SanityImage = { asset?: { url?: string } } | string | undefined;
 
+export type FooterLogo = {
+  name?: string;
+  logo?: SanityImage;
+  altText?: string;
+};
+
+export type SiteSettingsRecord = {
+  donors?: FooterLogo[];
+  partners?: FooterLogo[];
+};
+
 export type PortableTextMarkDef = {
   _key?: string;
   _type?: string;

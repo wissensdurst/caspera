@@ -1,19 +1,48 @@
+---
+import { fetchSanity, imageUrl } from "../lib/sanity";
+import type { SiteSettingsRecord } from "../lib/content-types";
+
+const settings = await fetchSanity<SiteSettingsRecord | null>(
+  `*[_type == "siteSettings" && _id == "siteSettings"][0] {
+    donors[] { name, altText, logo { asset->{url} } },
+    partners[] { name, altText, logo { asset->{url} } }
+  }`,
+  {},
+  null
+);
+
+const donors = (settings?.donors ?? [])
+  .filter((donor) => donor.name?.trim() && imageUrl(donor.logo))
+  .slice(0, 4)
+  .map((donor) => ({
+    name: donor.name!.trim(),
+    alt: donor.altText?.trim() || donor.name!.trim(),
+    logo: imageUrl(donor.logo, { width: 320, height: 180, fit: "max" }),
+  }));
+
+const partners = (settings?.partners ?? [])
+  .filter((partner) => partner.name?.trim() && imageUrl(partner.logo))
+  .map((partner) => ({
+    name: partner.name!.trim(),
+    alt: partner.altText?.trim() || partner.name!.trim(),
+    logo: imageUrl(partner.logo, { width: 360, height: 180, fit: "max" }),
+  }));
+---
+
 <footer class="site-footer" id="contact-footer">
-  <div class="site-footer__inner">
+  <div class:list={[
+    "site-footer__inner",
+    {
+      "site-footer__inner--without-donors": donors.length === 0 && partners.length > 0,
+      "site-footer__inner--without-partners": donors.length > 0 && partners.length === 0,
+      "site-footer__inner--without-logos": donors.length === 0 && partners.length === 0,
+    },
+  ]}>
     <section class="site-footer__brand" aria-label="O Casperi">
       <a class="site-footer__logo" href="/">
         <img src="/assets/images/logo_main.png" alt="Logo udruge Caspera" />
       </a>
-      <p class="site-footer__eyebrow">Podrška koja ostaje blizu</p>
-      <p class="site-footer__description">
-        Podrška, razumijevanje i zajedništvo na putu prema oporavku.
-      </p>
-      <a class="site-footer__cta button__main" href="mailto:info@caspera.hr">Kontaktirajte nas</a>
-    </section>
-
-    <section class="site-footer__column" aria-label="Kontakt i društvene mreže">
-      <h2 class="site-footer__heading">Kontakt</h2>
-      <ul class="site-footer__contact-list">
+      <ul class="site-footer__contact-list" aria-label="Kontakt">
         <li class="site-footer__contact-item">
           <span class="site-footer__contact-label">Lokacija</span>
           <address class="site-footer__contact-text site-footer__contact-text--address">
@@ -31,91 +60,90 @@
           <a class="site-footer__contact-link" href="tel:+385919534358">091 953 43 58</a>
         </li>
       </ul>
+      <a class="site-footer__cta button__main" href="mailto:info@caspera.hr">Kontaktirajte nas</a>
     </section>
 
-    <section class="site-footer__notice" aria-label="Napomena i društvene mreže">
-      <div>
-        <h2 class="site-footer__heading">Napomena</h2>
-        <p class="site-footer__notice-text">
-          Svi sadržaji na stranici www.caspera.hr su autorski. Molimo sve zainteresirane za
-          preuzimanje originalnog sadržaja da nas kontaktiraju na
-          <a class="site-footer__contact-link" href="mailto:info@caspera.hr">info@caspera.hr</a>.
-        </p>
-      </div>
-      <div>
-        <h2 class="site-footer__heading">Pratite nas</h2>
-        <ul class="site-footer__social-list">
-          <li>
-            <a
-              class="site-footer__social-link"
-              href="https://www.facebook.com/Udruga-Caspera-104972824456568/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Caspera na Facebooku"
-            >
-              Fb
-            </a>
-          </li>
-          <li>
-            <a
-              class="site-footer__social-link"
-              href="https://instagram.com/udrugacaspera?igshid=vqim766bhoye"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Caspera na Instagramu"
-            >
-              Ig
-            </a>
-          </li>
-          <li>
-            <a
-              class="site-footer__social-link"
-              href="https://www.youtube.com/channel/UCcRRrG5DapvCEfMuQHb0riw"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Caspera na YouTubeu"
-            >
-              Yt
-            </a>
-          </li>
-          <li>
-            <a
-              class="site-footer__social-link"
-              href="https://www.linkedin.com/in/udruga-caspera-672248205"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Caspera na LinkedInu"
-            >
-              In
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="site-footer__partners" aria-label="Partneri">
-      <h2 class="site-footer__heading">Partneri</h2>
-      <ul class="site-footer__sponsor-list">
-        <li class="site-footer__sponsor-item">
-          <div class="site-footer__sponsor-link">
-            <img
-              class="site-footer__sponsor-logo site-footer__sponsor-logo--dalmacija"
-              src="/assets/images/dalmacija_danas_logo.png"
-              alt="Logo partnera Dalmacija Danas"
-            />
-          </div>
+    <section class="site-footer__column site-footer__notice" aria-label="Napomena i društvene mreže">
+      <h2 class="site-footer__heading">Napomena</h2>
+      <p class="site-footer__notice-text">
+        Svi sadržaji na stranici www.caspera.hr su autorski. Molimo sve zainteresirane za
+        preuzimanje originalnog sadržaja da nas kontaktiraju na
+        <a class="site-footer__contact-link" href="mailto:info@caspera.hr">info@caspera.hr</a>.
+      </p>
+      <h2 class="site-footer__heading">Pratite nas</h2>
+      <ul class="site-footer__social-list">
+        <li>
+          <a
+            class="site-footer__social-link"
+            href="https://www.facebook.com/Udruga-Caspera-104972824456568/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Caspera na Facebooku"
+          >
+            Fb
+          </a>
         </li>
-        <li class="site-footer__sponsor-item">
-          <div class="site-footer__sponsor-link">
-            <img
-              class="site-footer__sponsor-logo site-footer__sponsor-logo--milenij"
-              src="/assets/images/milenij_logo.svg"
-              alt="Logo partnera Milenij"
-            />
-          </div>
+        <li>
+          <a
+            class="site-footer__social-link"
+            href="https://instagram.com/udrugacaspera?igshid=vqim766bhoye"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Caspera na Instagramu"
+          >
+            Ig
+          </a>
+        </li>
+        <li>
+          <a
+            class="site-footer__social-link"
+            href="https://www.youtube.com/channel/UCcRRrG5DapvCEfMuQHb0riw"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Caspera na YouTubeu"
+          >
+            Yt
+          </a>
+        </li>
+        <li>
+          <a
+            class="site-footer__social-link"
+            href="https://www.linkedin.com/in/udruga-caspera-672248205"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Caspera na LinkedInu"
+          >
+            In
+          </a>
         </li>
       </ul>
     </section>
+
+    {donors.length > 0 && (
+      <section class="site-footer__donors" aria-labelledby="site-footer-donors-title">
+        <h2 class="site-footer__heading site-footer__donors-title" id="site-footer-donors-title">Donatori</h2>
+        <ul class="site-footer__donors-grid">
+          {donors.map((donor) => (
+            <li class="site-footer__donors-item">
+              <img class="site-footer__donors-logo" src={donor.logo} alt={donor.alt} loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {partners.length > 0 && (
+      <section class="site-footer__partners" aria-labelledby="site-footer-partners-title">
+        <h2 class="site-footer__heading" id="site-footer-partners-title">Partneri</h2>
+        <ul class="site-footer__sponsor-list">
+          {partners.map((partner) => (
+            <li class="site-footer__sponsor-item">
+              <img class="site-footer__sponsor-logo" src={partner.logo} alt={partner.alt} loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 
   <div class="site-footer__bottom">

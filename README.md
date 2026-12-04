@@ -33,6 +33,12 @@ Create a local `.env` file before running the site or Studio.
 
 See `.env.example` for the expected variable names.
 
+## Footer logos
+
+In Sanity Studio, open **Postavke stranice** and add entries under **Donatori** (up to four) and **Partneri**. Each entry needs a name and uploaded logo; alternative text is optional and defaults to the name. Drag entries to set their display order, then publish the settings document. The footer reads both lists from the Sanity API and hides a list when it is empty.
+
+The original partner logo files remain in `assets/images/`, but the live footer uses only entries published in Sanity. After publishing changes, rebuild the static site to show them on the website.
+
 ## Scripts
 
 - `npm run dev` build SCSS, sync public assets, and start Astro dev server
