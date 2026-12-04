@@ -243,7 +243,8 @@
     text-align: center;
   }
 
-  &__donors-grid {
+  &__donors-grid,
+  &__sponsor-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem 0.75rem;
@@ -254,58 +255,34 @@
     list-style: none;
   }
 
-  &__donors-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-    min-height: 5.5rem;
-  }
-
-  &__donors-item:only-child,
-  &__donors-item:nth-child(3):last-child {
-    grid-column: 1 / -1;
-  }
-
-  &__donors-logo {
-    display: block;
-    width: 100%;
-    max-width: 9rem;
-    height: 5.5rem;
-    object-fit: contain;
-  }
-
-  &__notice-text {
-    max-width: 26rem;
-  }
-
-  &__sponsor-list {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
+  &__donors-item,
   &__sponsor-item {
     display: flex;
     align-items: center;
     justify-content: center;
     min-width: 0;
-    width: 100%;
+    height: 6rem;
   }
 
+  &__donors-item:only-child,
+  &__donors-item:nth-child(3):last-child,
+  &__sponsor-item:only-child,
+  &__sponsor-item:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+
+  &__donors-logo,
   &__sponsor-logo {
     display: block;
-    width: 10.5rem;
-    max-width: 100%;
+    width: 100%;
+    max-width: 9rem;
     height: 5.5rem;
     object-fit: contain;
-    opacity: 0.9;
-    transition: opacity 0.2s ease;
+    object-position: center;
+  }
+
+  &__notice-text {
+    max-width: 26rem;
   }
 
   &__bottom {
@@ -384,10 +361,6 @@
 
     &__legal-list {
       grid-template-columns: 1fr;
-    }
-
-    &__sponsor-list {
-      gap: 1.25rem;
     }
 
     &__cta {

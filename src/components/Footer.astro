@@ -1,17 +1,17 @@
 ---
 import { fetchSanity, imageUrl } from "../lib/sanity";
-import type { SiteSettingsRecord } from "../lib/content-types";
+import type { FooterLogo } from "../lib/content-types";
 
-const settings = await fetchSanity<SiteSettingsRecord | null>(
-  `*[_type == "siteSettings" && _id == "siteSettings"][0] {
-    donors[] { name, altText, logo { asset->{url} } },
-    partners[] { name, altText, logo { asset->{url} } }
+const footerLogos = await fetchSanity<FooterLogo[]>(
+  `*[_type in ["donor", "partner"]] | order(displayOrder asc, name asc) {
+    _type, name, altText, logo { asset->{url} }
   }`,
   {},
-  null
+  []
 );
 
-const donors = (settings?.donors ?? [])
+const donors = footerLogos
+  .filter((entry) => entry._type === "donor")
   .filter((donor) => donor.name?.trim() && imageUrl(donor.logo))
   .slice(0, 4)
   .map((donor) => ({
@@ -20,7 +20,8 @@ const donors = (settings?.donors ?? [])
     logo: imageUrl(donor.logo, { width: 320, height: 180, fit: "max" }),
   }));
 
-const partners = (settings?.partners ?? [])
+const partners = footerLogos
+  .filter((entry) => entry._type === "partner")
   .filter((partner) => partner.name?.trim() && imageUrl(partner.logo))
   .map((partner) => ({
     name: partner.name!.trim(),

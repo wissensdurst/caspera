@@ -1,14 +1,11 @@
 export type SanityImage = { asset?: { url?: string } } | string | undefined;
 
 export type FooterLogo = {
+  _type: "donor" | "partner";
   name?: string;
   logo?: SanityImage;
   altText?: string;
-};
-
-export type SiteSettingsRecord = {
-  donors?: FooterLogo[];
-  partners?: FooterLogo[];
+  displayOrder?: number;
 };
 
 export type PortableTextMarkDef = {
