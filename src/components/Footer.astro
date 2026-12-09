@@ -1,5 +1,5 @@
 ---
-import { fetchSanity, imageUrl } from "../lib/sanity";
+import { fetchSanity, imageUrl, sanityClient } from "../lib/sanity";
 import type { FooterLogo } from "../lib/content-types";
 
 const footerLogos = await fetchSanity<FooterLogo[]>(
@@ -30,7 +30,7 @@ const partners = footerLogos
   }));
 ---
 
-<footer class="site-footer" id="contact-footer">
+<footer class="site-footer" id="contact-footer" data-sanity-project={sanityClient?.config().projectId} data-sanity-dataset={sanityClient?.config().dataset}>
   <div class:list={[
     "site-footer__inner",
     {
@@ -120,8 +120,7 @@ const partners = footerLogos
       </ul>
     </section>
 
-    {donors.length > 0 && (
-      <section class="site-footer__donors" aria-labelledby="site-footer-donors-title">
+      <section class="site-footer__donors" aria-labelledby="site-footer-donors-title" hidden={donors.length === 0}>
         <h2 class="site-footer__heading site-footer__donors-title" id="site-footer-donors-title">Donatori</h2>
         <ul class="site-footer__donors-grid">
           {donors.map((donor) => (
@@ -131,10 +130,8 @@ const partners = footerLogos
           ))}
         </ul>
       </section>
-    )}
 
-    {partners.length > 0 && (
-      <section class="site-footer__partners" aria-labelledby="site-footer-partners-title">
+      <section class="site-footer__partners" aria-labelledby="site-footer-partners-title" hidden={partners.length === 0}>
         <h2 class="site-footer__heading" id="site-footer-partners-title">Partneri</h2>
         <ul class="site-footer__sponsor-list">
           {partners.map((partner) => (
@@ -144,7 +141,6 @@ const partners = footerLogos
           ))}
         </ul>
       </section>
-    )}
   </div>
 
   <div class="site-footer__bottom">
@@ -159,3 +155,5 @@ const partners = footerLogos
     </nav>
   </div>
 </footer>
+
+<script>import "../js/footer-logos.js";</script>

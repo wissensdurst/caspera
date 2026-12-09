@@ -243,6 +243,11 @@
     text-align: center;
   }
 
+  &__partners[hidden],
+  &__donors[hidden] {
+    display: none;
+  }
+
   &__donors-grid,
   &__sponsor-list {
     display: grid;

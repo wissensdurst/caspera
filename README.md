@@ -37,7 +37,7 @@ See `.env.example` for the expected variable names.
 
 In Sanity Studio, open **Donatori** or **Partneri** and create a document for each logo. Each document needs a name and uploaded logo; alternative text is optional and defaults to the name. Set **Redoslijed prikaza** to control the order, then publish the document. The footer reads both collections from the Sanity API, shows up to four donors, and hides an empty section.
 
-The original partner logo files remain in `assets/images/`, but the live footer uses only entries published in Sanity. After publishing changes, rebuild the static site to show them on the website.
+The original partner logo files remain in `assets/images/`, but the live footer uses only entries published in Sanity. The static build provides the initial footer; the browser then reads published logos from Sanity so changes appear without waiting for a site deployment. Sanity must allow `https://caspera.hr` and `https://www.caspera.hr` without credentials in its CORS settings. Other CMS content still requires a successful rebuild and deployment.
 
 ## Scripts
 

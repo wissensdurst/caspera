@@ -4249,6 +4249,9 @@ img {
   border-left: 1px solid rgba(231, 170, 200, 0.28);
   text-align: center;
 }
+.site-footer__partners[hidden], .site-footer__donors[hidden] {
+  display: none;
+}
 .site-footer__donors-grid, .site-footer__sponsor-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
