@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createClient } from "@sanity/client";
 
@@ -36,6 +36,15 @@ const documents = pages.flatMap(([slug, specialty]) => {
     };
   });
 });
+
+const exportIndex = process.argv.indexOf("--export");
+if (exportIndex !== -1) {
+  const outputPath = process.argv[exportIndex + 1];
+  if (!outputPath || outputPath.startsWith("--")) throw new Error("--export requires a file path.");
+  writeFileSync(resolve(outputPath), `${JSON.stringify(documents, null, 2)}\n`);
+  console.log(`Exported ${documents.length} questions to ${outputPath}. No Sanity data changed.`);
+  process.exit(0);
+}
 
 if (!process.argv.includes("--apply")) {
   console.log(`Dry run: ${documents.length} questions across ${pages.length} specialties. No Sanity data changed.`);
