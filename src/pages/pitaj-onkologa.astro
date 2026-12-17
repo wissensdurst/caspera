@@ -1,14 +1,19 @@
 ﻿---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AccordionScript from "../components/AccordionScript.astro";
+import ExpertQuestions from "../components/ExpertQuestions.astro";
 import { injectBreadcrumbHtml } from "../lib/breadcrumbs";
+import { getExpertQuestions, splitExpertPage } from "../lib/expert-questions";
 import content from "../static-pages/pitaj-onkologa.html?raw";
 
-const hasAccordion = content.includes("data-accordion");
 const processedContent = injectBreadcrumbHtml(content, [{ label: "Početna", href: "/" }, { label: "Pitaj onkologa" }]);
+const { before, after } = splitExpertPage(processedContent);
+const questions = await getExpertQuestions("onkolog");
 ---
 
 <BaseLayout title="Caspera | Pitaj onkologa" bodyClass="stranica-pitaj-onkologa">
-  <Fragment set:html={processedContent} />
-  {hasAccordion && <AccordionScript />}
+  <Fragment set:html={before} />
+  <ExpertQuestions questions={questions} idPrefix="onkolog" />
+  <Fragment set:html={after} />
+  <AccordionScript />
 </BaseLayout>

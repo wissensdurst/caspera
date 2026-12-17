@@ -1,0 +1,27 @@
+---
+import PortableContent from "./PortableContent.astro";
+import type { ExpertQuestionRecord } from "../lib/content-types";
+
+interface Props {
+  questions: ExpertQuestionRecord[];
+  idPrefix: string;
+}
+
+const { questions, idPrefix } = Astro.props;
+---
+
+<div class="strucna-pitanja__popis" data-accordion>
+  {questions.length === 0 && <p>Trenutačno nema objavljenih pitanja i odgovora.</p>}
+  {questions.map(({ question, answer }, index) => {
+    const questionId = `pitanje-${idPrefix}-${index + 1}`;
+    const answerId = `odgovor-${idPrefix}-${index + 1}`;
+    return <article class="strucna-pitanja__stavka" data-accordion-item>
+      <h3 class="strucna-pitanja__pitanje">
+        <button class="strucna-pitanja__gumb" type="button" aria-expanded="false" aria-controls={answerId} id={questionId}>{question}</button>
+      </h3>
+      <div class="strucna-pitanja__odgovor" id={answerId} role="region" aria-labelledby={questionId}>
+        <PortableContent value={answer} />
+      </div>
+    </article>;
+  })}
+</div>

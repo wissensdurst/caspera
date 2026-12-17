@@ -28,6 +28,16 @@ export type PortableTextBlock = {
 
 export type PortableTextValue = PortableTextBlock[] | string;
 
+export type ExpertSpecialty = "onkolog" | "nutricionist" | "dermatolog" | "patolog" | "fizioterapeut";
+
+export type ExpertQuestionRecord = {
+  _id: string;
+  question: string;
+  answer: PortableTextBlock[];
+  specialty: ExpertSpecialty;
+  order?: number;
+};
+
 type SeoFields = {
   metaTitle?: string;
   metaDescription?: string;

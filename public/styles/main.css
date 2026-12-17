@@ -3685,14 +3685,19 @@ img {
   opacity: 0;
   transition: max-height 0.35s ease, opacity 0.2s ease, padding-top 0.3s ease, padding-bottom 0.3s ease;
 }
-.strucna-pitanja__odgovor p + p, .strucna-pitanja__odgovor p + ul, .strucna-pitanja__odgovor ul + p {
+.strucna-pitanja__odgovor p + p, .strucna-pitanja__odgovor p + ul, .strucna-pitanja__odgovor p + ol, .strucna-pitanja__odgovor ul + p, .strucna-pitanja__odgovor ol + p {
   margin-top: 0.85rem;
 }
-.strucna-pitanja__odgovor ul {
+.strucna-pitanja__odgovor ul, .strucna-pitanja__odgovor ol {
   display: grid;
   gap: 0.45rem;
   padding-left: 1.15rem;
+}
+.strucna-pitanja__odgovor ul {
   list-style: disc;
+}
+.strucna-pitanja__odgovor ol {
+  list-style: decimal;
 }
 .strucna-pitanja__odgovor a {
   color: #815a79;

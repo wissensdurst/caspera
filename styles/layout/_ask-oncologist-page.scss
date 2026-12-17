@@ -226,15 +226,25 @@
 
   &__odgovor p + p,
   &__odgovor p + ul,
-  &__odgovor ul + p {
+  &__odgovor p + ol,
+  &__odgovor ul + p,
+  &__odgovor ol + p {
     margin-top: 0.85rem;
   }
 
-  &__odgovor ul {
+  &__odgovor ul,
+  &__odgovor ol {
     display: grid;
     gap: 0.45rem;
     padding-left: 1.15rem;
+  }
+
+  &__odgovor ul {
     list-style: disc;
+  }
+
+  &__odgovor ol {
+    list-style: decimal;
   }
 
   &__odgovor a {
